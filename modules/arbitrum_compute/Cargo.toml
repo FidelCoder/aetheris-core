@@ -1,0 +1,25 @@
+[package]
+name = "aetheris-risk-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Aetheris Core — Arbitrum Stylus Risk Engine. On-chain verifiable risk scoring for cross-chain AI agent strategy validation."
+
+[dependencies]
+stylus-sdk = "0.6.0"
+alloy-primitives = { version = "0.7", default-features = false }
+alloy-sol-types = { version = "0.7", default-features = false }
+
+[features]
+default = ["std"]
+std = []
+export-abi = ["stylus-sdk/export-abi"]
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[profile.release]
+opt-level = "s"         # Optimize for binary size
+lto = true              # Link-time optimization
+codegen-units = 1       # Single codegen unit for max optimization
+strip = true            # Strip debug symbols

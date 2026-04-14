@@ -1,0 +1,73 @@
+# ═══════════════════════════════════════════════════════════════
+# Aetheris Core — System Configuration
+# ═══════════════════════════════════════════════════════════════
+# All secrets should be stored in .env — this file holds
+# structural config and non-sensitive defaults only.
+
+server:
+  port: 3000
+  host: "0.0.0.0"
+  env: "development"
+
+logging:
+  level: "debug"          # trace | debug | info | warn | error
+  pretty: true            # Human-readable logs in dev
+
+# ── Chain RPC Configuration ───────────────────────────────────
+chains:
+  base:
+    mainnet:
+      rpcUrl: "https://mainnet.base.org"
+      chainId: 8453
+      blockExplorer: "https://basescan.org"
+    testnet:
+      rpcUrl: "https://sepolia.base.org"
+      chainId: 84532
+      blockExplorer: "https://sepolia.basescan.org"
+
+  arbitrum:
+    mainnet:
+      rpcUrl: "https://arb1.arbitrum.io/rpc"
+      chainId: 42161
+      blockExplorer: "https://arbiscan.io"
+    testnet:
+      rpcUrl: "https://sepolia-rollup.arbitrum.io/rpc"
+      chainId: 421614
+      blockExplorer: "https://sepolia.arbiscan.io"
+
+  solana:
+    mainnet:
+      rpcUrl: "https://api.mainnet-beta.solana.com"
+      cluster: "mainnet-beta"
+    devnet:
+      rpcUrl: "https://api.devnet.solana.com"
+      cluster: "devnet"
+
+# ── Agent Configuration ───────────────────────────────────────
+agent:
+  useTestnet: true         # Toggle testnet/mainnet across all chains
+  maxRetries: 3            # Max retries for failed operations
+  intentTimeoutMs: 30000   # Max time for full intent lifecycle
+  
+  riskEngine:
+    maxRiskScore: 100
+    defaultSlippageBps: 50  # 0.5% default slippage
+    volatilityThreshold: 75 # Reject intents above this volatility
+
+  execution:
+    maxPriorityFeeLamports: 100000  # ~0.0001 SOL max priority fee
+    confirmationCommitment: "confirmed"
+    jupiterApiUrl: "https://quote-api.jup.ag/v6"
+
+# ── LLM Configuration ────────────────────────────────────────
+llm:
+  provider: "openai"
+  model: "gpt-4o"
+  temperature: 0.1         # Low temp for deterministic parsing
+  maxTokens: 1024
+  systemPromptVersion: "v1.0"
+
+# ── Farcaster Configuration ──────────────────────────────────
+farcaster:
+  hubUrl: "https://hub.farcaster.xyz"
+  frameBaseUrl: "https://aetheris.xyz"
